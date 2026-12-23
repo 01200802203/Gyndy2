@@ -1,0 +1,27 @@
+name = "gendy-platform"
+compatibility_date = "2026-01-15"
+pages_build_output_dir = "dist"
+
+# ربط قاعدة بيانات Cloudflare D1
+# أنشئ القاعدة عبر: npx wrangler d1 create gendy-db
+# ثم استبدل قيمة database_id أدناه بالمعرّف الذي سيظهر لك
+[[d1_databases]]
+binding = "DB"
+database_name = "gendy-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# ربط تخزين Cloudflare R2 لصور الأسئلة والمرفقات
+# أنشئ الحاوية عبر: npx wrangler r2 bucket create gendy-media
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "gendy-media"
+
+[vars]
+WEBAUTHN_RP_NAME = "Gendy Platform"
+# WEBAUTHN_RP_ID = "your-project.pages.dev"
+# WEBAUTHN_ORIGIN = "https://your-project.pages.dev"
+
+# المتغيرات السرية تُضبط عبر Wrangler أو لوحة Cloudflare (لا تضعها هنا أبدًا):
+# npx wrangler pages secret put SESSION_SECRET
+# npx wrangler pages secret put TEACHER_SETUP_CODE
